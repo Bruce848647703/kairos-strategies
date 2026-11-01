@@ -105,7 +105,7 @@ def _quantile_long_short(scores: pd.DataFrame, data: MarketData, top_frac: float
     """
     aligned = (scores.reindex(index=data.dates, columns=data.symbols)
                      .apply(pd.to_numeric, errors="coerce"))
-    v = aligned.to_numpy(dtype="float64")
+    v = aligned.to_numpy(dtype="float64", copy=True)      # copy=True：pandas 3.x 下 to_numpy 可能返回只读视图
     v[~np.isfinite(v)] = np.nan
     T, n = v.shape
     out = np.zeros((T, n), dtype="float64")
@@ -306,7 +306,7 @@ class GroupMomentumStrategy(Strategy):
         score = _xs_momentum_score(data, int(prm["lookback"]), int(prm["skip"]))
         aligned = (score.reindex(index=data.dates, columns=data.symbols)
                         .apply(pd.to_numeric, errors="coerce"))
-        v = aligned.to_numpy(dtype="float64")
+        v = aligned.to_numpy(dtype="float64", copy=True)      # copy=True：pandas 3.x 下 to_numpy 可能返回只读视图
         v[~np.isfinite(v)] = np.nan
         T, n = v.shape
         groups = _assign_groups(n, int(prm["n_groups"]))

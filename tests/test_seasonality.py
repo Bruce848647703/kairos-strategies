@@ -46,7 +46,7 @@ def _check_common(w: pd.DataFrame, data: MarketData) -> None:
 def _monday_effect_data(n: int = 120) -> MarketData:
     """构造已知数据：仅周一收益为正（对数收益 +1%），其余星期几收益精确为 0。"""
     idx = pd.bdate_range("2021-01-04", periods=n)        # 周一起始
-    r = np.where(idx.weekday == 0, 0.01, 0.0)
+    r = np.where(idx.day_of_week == 0, 0.01, 0.0)
     r[0] = 0.0
     pa = 100.0 * np.exp(np.cumsum(r))
     pb = 50.0 * np.exp(np.cumsum(r * 0.5))
@@ -132,7 +132,7 @@ def test_weekday_effect_warmup_then_only_positive_weekday():
     warm = 5 * min_obs                                       # 第 40 行前周一历史样本 < min_obs
     assert w.values[:warm].sum() == 0.0                      # 预热期空仓
     rowsum = w.values[warm:].sum(axis=1)
-    is_mon = idx.weekday.values[warm:] == 0
+    is_mon = idx.day_of_week.values[warm:] == 0
     assert np.allclose(rowsum[is_mon], 1.0)                  # 周一历史均值>0 -> 等权持有
     assert (rowsum[~is_mon] == 0.0).all()                    # 其余星期历史均值=0 -> 空仓
 

@@ -74,7 +74,7 @@ class TurnOfMonthStrategy(Strategy):
         dates = pd.DatetimeIndex(data.prices.index)
         n_end = max(int(self.params["end_days"]), 1)
         n_start = max(int(self.params["start_days"]), 0)
-        is_bday = dates.dayofweek.values < 5
+        is_bday = dates.day_of_week.values < 5
         # 月初窗口：当月工作日序号 <= n_start（busday_count 只统计当月月初至当日之前）
         month_first = dates.to_period("M").to_timestamp()
         rank_in_month = np.busday_count(
@@ -110,7 +110,7 @@ class WeekdayEffectStrategy(Strategy):
     def generate_weights(self, data: MarketData) -> pd.DataFrame:
         dates = pd.DatetimeIndex(data.prices.index)
         hist_mean = _expanding_group_mean_before(
-            _portfolio_return(data), dates.weekday.values, int(self.params["min_obs"]))
+            _portfolio_return(data), dates.day_of_week.values, int(self.params["min_obs"]))
         mask = np.asarray(hist_mean) > 0.0   # NaN（预热期）比较为 False -> 空仓
         return _equal_weight_panel(mask, data)
 

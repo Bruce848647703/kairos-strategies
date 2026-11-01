@@ -301,7 +301,7 @@ class LiquidityProvisionLsStrategy(Strategy):
         shock = shock / float(len(hs))                    # 极短 horizon 平均每期收益
         sigma = _daily_vol(p, int(self.params["sigma_window"]))
         x = (-shock) / sigma.where(sigma > _TINY)         # 反向 = 当冲击的对手盘；σ 退化 -> NaN
-        xv = x.to_numpy(dtype="float64")
+        xv = x.to_numpy(dtype="float64", copy=True)            # copy=True：pandas 3.x 下可能返回只读视图
         xv[~np.isfinite(xv)] = 0.0                        # 预热 / 退化 -> 无冲击，按 0 参与
         zc = max(float(self.params["z_cap"]), _TINY)
         xv = np.clip(xv, -zc, zc)
