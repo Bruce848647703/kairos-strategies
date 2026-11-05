@@ -11,7 +11,6 @@
 import argparse
 import os
 import sys
-import traceback
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -63,7 +62,7 @@ def main():
     notes = [
         "# 真实数据回测说明 (REAL NOTES)",
         "",
-        f"- 数据：真实 A 股前复权日线，来源为公开行情接口（腾讯/新浪），见 kairos-data 的 DATA_NOTICE。",
+        "- 数据：真实 A 股前复权日线，来源为公开行情接口（腾讯/新浪），见 kairos-data 的 DATA_NOTICE。",
         f"- 规模：{data.n_assets} 只跨行业流动股，{data.prices.shape[0]} 个交易日，"
         f"{data.dates[0].date()} ~ {data.dates[-1].date()}。",
         f"- 回测：向量化、权重滞后一期防未来、单边成本 {a.cost:.4%}；已处理停牌/上市日/非正价。",

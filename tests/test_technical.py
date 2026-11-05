@@ -1,6 +1,5 @@
 import numpy as np
 import pandas as pd
-import pytest
 
 from kairos_strategies import MarketData
 from kairos_strategies.channels.technical import (

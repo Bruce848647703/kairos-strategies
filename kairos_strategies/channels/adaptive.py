@@ -551,7 +551,6 @@ class AdaptiveParamStrategy(Strategy):
         return (float(p["target_vol"]) / sigma).clip(lower=0.0, upper=1.0)
 
     def generate_weights(self, data: MarketData) -> pd.DataFrame:
-        p = self.params
         close = data.prices.astype("float64")
         vals = np.nan_to_num(close.to_numpy(dtype="float64"), nan=0.0,
                              posinf=0.0, neginf=0.0)

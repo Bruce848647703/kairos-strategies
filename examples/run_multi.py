@@ -60,7 +60,7 @@ def main():
         f"- 数据：真实跨资产 ETF（A股宽基/成长、海外股、黄金、国债、货币），{data.n_assets} 只，"
         f"{data.prices.shape[0]} 交易日，{data.dates[0].date()} ~ {data.dates[-1].date()}。",
         f"- 资产类别：{ {c: m for c, m in realdata.ASSET_CLASSES.items()} }",
-        f"- 策略：multi_asset(全天候/GTAA/60-40) + allocation/taa/trend/benchmark 渠道。",
+        "- 策略：multi_asset(全天候/GTAA/60-40) + allocation/taa/trend/benchmark 渠道。",
         f"- 成本：单边 {a.cost:.4%}；成功 {len(rows)} / 跳过 {len(failed)}。",
         "",
         "**重要**：真实历史数据演示，存在样本区间依赖等局限，不构成投资建议。",

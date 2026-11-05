@@ -3,7 +3,6 @@ import os
 
 import numpy as np
 import pandas as pd
-import pytest
 
 from kairos_strategies import tournament
 from kairos_strategies.base import MarketData, Strategy

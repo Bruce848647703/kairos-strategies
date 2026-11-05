@@ -15,7 +15,6 @@ import time
 import urllib.request
 from typing import Dict, List, Optional, Sequence, Tuple
 
-import numpy as np
 import pandas as pd
 
 from .base import MarketData

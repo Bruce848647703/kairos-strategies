@@ -82,8 +82,8 @@ def main():
         "",
         f"- 数据：真实 A 股 {data.n_assets} 只，{data.prices.shape[0]} 交易日，"
         f"{data.dates[0].date()} ~ {data.dates[-1].date()}。",
-        f"- 处理：对每个策略的原始权重做 `sector_equalize`（8 行业分组见 realdata.SECTOR_MAP），"
-        f"在当期实际持有行业间均衡、保持总敞口与只做多属性，消除行业集中度。",
+        "- 处理：对每个策略的原始权重做 `sector_equalize`（8 行业分组见 realdata.SECTOR_MAP），"
+        "在当期实际持有行业间均衡、保持总敞口与只做多属性，消除行业集中度。",
         f"- 成本：单边 {a.cost:.4%}；成功 {len(rows)} / 跳过 {len(failed)}。",
         "",
         "**重要**：真实历史数据演示，存在过拟合/幸存者偏差等局限，不构成投资建议。",

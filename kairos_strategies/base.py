@@ -6,7 +6,7 @@ index=日期、columns=资产、值=目标权重（引擎会自动滞后一期�
 from __future__ import annotations
 
 from abc import ABC, abstractmethod
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Dict, List, Optional
 
 import numpy as np

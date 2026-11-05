@@ -1,5 +1,4 @@
 """sector 行业中性/均衡的离线测试。"""
-import numpy as np
 import pandas as pd
 import pytest
 

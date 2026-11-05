@@ -24,7 +24,7 @@ beta 均为 trailing 窗口统计；EM 为 walk-forward：只在 refit 日用**�
 """
 from __future__ import annotations
 
-from typing import Dict, Sequence, Tuple
+from typing import Sequence, Tuple
 
 import numpy as np
 import pandas as pd

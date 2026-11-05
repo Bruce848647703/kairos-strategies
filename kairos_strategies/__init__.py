@@ -9,7 +9,7 @@ from .engine import Backtester, BacktestResult
 from .registry import by_channel, discover
 from . import report
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 __all__ = [
     "MarketData", "Strategy", "align_weights",

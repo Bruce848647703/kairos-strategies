@@ -192,7 +192,6 @@ class AdxTrend(Strategy):
     def generate_weights(self, data: MarketData) -> pd.DataFrame:
         p = self.params
         w = int(p["window"])
-        n = max(int(data.n_assets), 1)
         close = data.prices.astype("float64")
         diff = close.diff()
         up = diff.clip(lower=0.0)              # 收盘价近似 +DM
@@ -245,7 +244,6 @@ class DualThrust(Strategy):
     def generate_weights(self, data: MarketData) -> pd.DataFrame:
         p = self.params
         N = int(p["window"])
-        n = max(int(data.n_assets), 1)
         close = data.prices.astype("float64")
         hh = close.rolling(N, min_periods=N).max()      # 收盘价近似 HH/HC
         ll = close.rolling(N, min_periods=N).min()      # 收盘价近似 LL/LC
